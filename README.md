@@ -106,12 +106,41 @@ API documentation:
 http://127.0.0.1:8001/docs
 ```
 
+## Database Migrations
+
+User Service uses SQLAlchemy 2 and Alembic for database management.
+
+Run migrations:
+
+```bash
+cd services/user_service
+PYTHONPATH=.. alembic upgrade head
+```
+
+Check current migration:
+
+```bash
+PYTHONPATH=.. alembic current
+```
+
+Generate a new migration:
+
+```bash
+PYTHONPATH=.. alembic revision --autogenerate -m "migration description"
+```
+
+View migration history:
+
+```bash
+PYTHONPATH=.. alembic history
+```
+
 ## Development Progress
 
 - [x] Stage 0: Project architecture and initial structure
 - [x] Stage 1: Initial FastAPI User Service and Health Check
-- [ ] Stage 2: PostgreSQL integration with SQLAlchemy 2
-- [ ] Stage 3: Database migrations with Alembic
+- [x] Stage 2: PostgreSQL integration with SQLAlchemy 2
+- [x] Stage 3: Database migrations with Alembic
 - [ ] Stage 4: User domain and database models
 - [ ] Stage 5: User CRUD APIs
 - [ ] Stage 6: Authentication and JWT
