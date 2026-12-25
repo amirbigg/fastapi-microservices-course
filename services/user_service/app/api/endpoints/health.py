@@ -6,7 +6,7 @@ from user_service.app.core.config import settings
 from user_service.app.db.session import get_db
 
 
-router = APIRouter()
+router = APIRouter() # /api/health
 
 
 @router.get("/health")
