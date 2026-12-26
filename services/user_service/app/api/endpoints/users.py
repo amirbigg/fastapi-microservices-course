@@ -1,6 +1,9 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy import select
 
 from user_service.app.db.session import get_db
 from user_service.app.schemas import UserCreate, UserResponse
@@ -28,3 +31,19 @@ async def create_user(user_data: UserCreate, db: AsyncSession = Depends(get_db))
         raise HTTPException(status_code=409, detail="Email or Username already exists.")
 
     return user
+
+
+@router.get("/all", response_model=list[UserResponse])
+async def get_users(db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(User).order_by(User.created.desc()))
+    return result.scalars()
+
+
+@router.get("/{user_id}", response_model=UserResponse)
+async def get_user(user_id: UUID, db: AsyncSession = Depends(get_db)):
+    user = await db.execute(select(User).where(User.id == user_id))
+
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found.")
+
+    return user.scalar_one_or_none()
