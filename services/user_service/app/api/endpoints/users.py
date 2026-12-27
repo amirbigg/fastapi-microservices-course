@@ -47,3 +47,16 @@ async def get_user(user_id: UUID, db: AsyncSession = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found.")
 
     return user.scalar_one_or_none()
+
+
+@router.delete("/{user_id}", status_code=204) # No content
+async def delete_user(user_id: UUID, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(User).where(User.id==user_id))
+    user = result.scalar_one_or_none()
+    if user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    await db.delete(user)
+    await db.commit()
+
+    return None
