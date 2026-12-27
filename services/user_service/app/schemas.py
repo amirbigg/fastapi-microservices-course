@@ -23,3 +23,12 @@ class UserResponse(BaseModel):
     is_active: bool
     created: datetime
     updated: datetime
+
+
+class UserUpdate(BaseModel):
+    email: EmailStr | None = None
+    username: str | None = Field(default=None, min_length=3, max_length=100)
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    first_name: str | None = Field(default=None, max_length=100)
+    last_name: str | None = Field(default=None, max_length=100)
+    is_active: bool | None = None
