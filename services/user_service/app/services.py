@@ -3,8 +3,9 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from user_service.app.models.user import User
-from user_service.app.core.security import hash_password
+from user_service.app.core.security import hash_password, verify_password
 from user_service.app.repositories import UserRepository
+from user_service.app.core.jwt import create_access_token
 
 
 class UserService:
@@ -71,3 +72,25 @@ class UserService:
             setattr(user, field, value)
 
         return await self.repository.update(user)
+
+
+class AuthService:
+    def __init__(self, db: AsyncSession):
+        self.repository = UserRepository(db)
+
+    async def authenticate_user(self, email: str, password: str):
+        user = await self.repository.get_by_email(email)
+
+        if user is None:
+            return None
+
+        if not verify_password(password, user.password):
+            return None
+
+        if not user.is_active:
+            return None
+
+        return user
+
+    def create_token(self, user_id: str) -> str:
+        return create_access_token(user_id)

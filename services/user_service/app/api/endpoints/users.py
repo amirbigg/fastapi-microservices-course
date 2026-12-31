@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from user_service.app.db.session import get_db
@@ -11,7 +11,7 @@ from user_service.app.services import UserService
 router = APIRouter(prefix="/users") # /api/users/
 
 
-@router.post("/", response_model=UserResponse, status_code=201) # /api/users/create
+@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED) # /api/users/create
 async def create_user(user_data: UserCreate, db: AsyncSession = Depends(get_db)):
     service = UserService(db)
 
@@ -34,6 +34,8 @@ async def get_user(user_id: UUID, db: AsyncSession = Depends(get_db)):
 
     if user is None:
         raise HTTPException(status_code=404, detail="User not found.")
+
+    return user
 
 
 @router.delete("/{user_id}", status_code=204) # No content

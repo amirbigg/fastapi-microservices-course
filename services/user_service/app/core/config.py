@@ -6,6 +6,10 @@ class Settings(BaseSettings):
     api_prefix: str = "/api"
     database_url: str
 
+    secret_key: str
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+
     model_config =  SettingsConfigDict(
         env_prefix="USER_SERVICE_",
         env_file=".env",
