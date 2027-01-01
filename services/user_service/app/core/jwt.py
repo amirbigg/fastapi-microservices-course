@@ -13,4 +13,4 @@ def create_access_token(subject: str) -> str:
 
 
 def decode_access_token(token: str) -> dict:
-    return jwt.decode(token, settings.secret_key, algorithm=[settings.jwt_algorithm])
+    return jwt.decode(token, settings.secret_key, algorithms=[settings.jwt_algorithm])
